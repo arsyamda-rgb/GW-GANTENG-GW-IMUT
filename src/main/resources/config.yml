@@ -1,0 +1,98 @@
+# ============================================================
+#  VeyrionWardrobe - config.yml
+# ============================================================
+
+general:
+  # Tampilkan log tambahan di console
+  debug: false
+
+database:
+  # File SQLite di dalam folder plugin
+  file: "veyrionwardrobe.db"
+
+mirror:
+  # ID item ItemsAdder (namespace:id). Diambil dari pack yang Anda berikan:
+  #   contents/aether_mirror/configs/aether_mirror.yml  -> namespace "aether_mirror", item "aether_mirror"
+  # JANGAN diubah kecuali Anda mengganti nama namespace/item di ItemsAdder.
+  item-id: "aether_mirror:aether_mirror"
+  # Jarak maksimal (blok) pencarian mirror terdekat untuk /wardrobe trust, remove, dst.
+  nearest-range: 6.0
+  # Jarak berdiri pemain di depan cermin (blok)
+  stand-distance: 1.7
+  # Pemain otomatis keluar dari wardrobe jika menjauh lebih dari ini (blok)
+  max-session-distance: 5.0
+  # Mirror yang diletakkan sebelum plugin terpasang akan didaftarkan otomatis
+  # saat admin klik kanan (pemilik = admin tersebut).
+  auto-register-existing: true
+  # KALIBRASI ARAH DEPAN CERMIN. Plugin menganggap sisi depan model = utara saat yaw furniture 0.
+  # Jika di game pemain berdiri di BELAKANG cermin, ubah ke 180. Nilai: 0, 90, 180, 270.
+  front-yaw-offset: 0.0
+  reflection:
+    enabled: true
+    # full-body-front : tubuh penuh (ProtocolLib), diperkecil, tepat di depan kaca (disarankan)
+    # full-body-behind: tubuh penuh ukuran asli di posisi pantulan; hanya terlihat jika kaca model transparan
+    # head            : hanya kepala 3D (tanpa packet)
+    type: full-body-front
+    # Skala tubuh (0.1-1.0) dan tinggi kaki dari lantai untuk full-body-front
+    body-scale: 0.55
+    feet-offset: 0.2
+    # Kunci atribut scale untuk 1.21.1. Ubah ke "scale" bila atribut gagal.
+    scale-attribute-key: "generic.scale"
+    # Skala kepala refleksi (blok)
+    scale: 0.55
+    # Posisi relatif terhadap lokasi entity furniture (KALIBRASI di server Anda)
+    height-offset: 1.1
+    forward-offset: 0.32
+    # Putar arah hadap kepala (derajat) bila terlihat membelakangi pemain. Coba 0 / 180.
+    yaw-offset: 0.0
+    # Membalik kepala secara horizontal (efek cermin). Matikan bila tekstur terlihat rusak.
+    flip: true
+
+skin:
+  max-download-bytes: 262144
+  # Timeout request HTTP dalam detik (download maupun MineSkin)
+  request-timeout-seconds: 40
+  max-redirects: 3
+  # Hanya HTTPS. Ubah ke true hanya untuk pengujian.
+  allow-http: false
+  # Kosong = semua host publik diizinkan. Isi untuk membatasi, mis. ["i.imgur.com"]
+  allowed-hosts: []
+  # Host yang selalu ditolak (selain localhost/private network yang SELALU ditolak)
+  blocked-hosts: []
+  # Maksimal proses skin bersamaan
+  max-concurrent: 2
+  mineskin:
+    # DIPERLUKAN. Klien Minecraft hanya menerima tekstur skin dari domain Mojang, jadi skin dari URL
+    # bebas harus ditandatangani lewat layanan MineSkin (https://mineskin.org). Buat API key di
+    # https://account.mineskin.org/keys
+    api-key: ""
+    endpoint: "https://api.mineskin.org"
+    poll-interval-millis: 2000
+
+cache:
+  # Lama cache hasil skin (jam)
+  ttl-hours: 168
+  max-memory-entries: 256
+
+cooldown:
+  # Cooldown pemrosesan skin baru (detik). Izin veyrionwardrobe.bypass.cooldown melewati ini.
+  skin-upload-seconds: 20
+
+outfit:
+  max-per-player: 10
+  max-name-length: 24
+
+betterhud:
+  enabled: true
+  # Nama popup BetterHud yang menampilkan wardrobe (lihat betterhud-template/)
+  popup-name: "veyrion_wardrobe"
+  # Awalan variabel yang dikirim ke BetterHud (mis. wardrobe_cursor)
+  variable-prefix: "wardrobe_"
+
+ui:
+  # Selalu kirim ringkasan ke action bar, agar wardrobe tetap bisa dipakai jika HUD belum dikonfigurasi
+  actionbar-fallback: true
+  # Batas waktu menunggu input chat (detik)
+  input-timeout-seconds: 60
+  # Detik status sukses/error ditampilkan
+  status-seconds: 4

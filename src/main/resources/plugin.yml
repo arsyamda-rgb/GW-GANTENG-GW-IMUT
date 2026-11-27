@@ -1,0 +1,24 @@
+name: VeyrionWardrobe
+version: "${project.version}"
+main: com.veyrion.wardrobe.VeyrionWardrobePlugin
+api-version: "1.21"
+description: Wardrobe skin dan outfit via Aether Mirror untuk Veyrion Roleplay
+authors: [Veyrion]
+depend: [ItemsAdder, BetterHud, ProtocolLib]
+
+commands:
+  wardrobe:
+    description: Perintah utama VeyrionWardrobe
+    usage: /<command> <give|remove|trust|untrust|trustlist|reload|list|url|model|preview|apply|save|use|rename|delete|outfits|close>
+    aliases: [wd]
+
+permissions:
+  veyrionwardrobe.admin:
+    description: Kelola seluruh mirror (give, remove, reload, list, trust semua mirror)
+    default: op
+  veyrionwardrobe.use:
+    description: Menggunakan Aether Mirror dan perintah wardrobe pemain
+    default: true
+  veyrionwardrobe.bypass.cooldown:
+    description: Melewati cooldown upload skin
+    default: op
